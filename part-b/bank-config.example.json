@@ -1,0 +1,38 @@
+{
+  "bankId": "zenith-demo",
+  "theme": {
+    "primaryColor": "#0B5FFF",
+    "logoUrl": "/assets/banks/zenith-demo/logo.svg",
+    "fontFamily": "Inter, sans-serif"
+  },
+  "features": {
+    "loans": true,
+    "cryptoWallet": false,
+    "cardFreeze": true
+  },
+  "onboarding": {
+    "steps": [
+      { "type": "personal-info", "required": true },
+      { "type": "bvn-verify", "required": true },
+      { "type": "document-upload", "required": true, "docType": "national-id" },
+      { "type": "otp-verify", "required": true }
+    ]
+  },
+  "validation": {
+    "bvn": [
+      { "type": "required" },
+      { "type": "pattern", "value": "^[0-9]{11}$", "message": "BVN must be 11 digits" }
+    ],
+    "phone": [
+      { "type": "required" },
+      { "type": "pattern", "value": "^0[7-9][0-1][0-9]{8}$", "message": "Enter a valid Nigerian phone number" }
+    ]
+  },
+  "layout": {
+    "sections": [
+      { "type": "header", "props": { "showLogo": true } },
+      { "type": "onboarding-wizard" },
+      { "type": "footer", "props": { "showSupportLink": true } }
+    ]
+  }
+}
